@@ -87,6 +87,13 @@ class StorageService:
             log_error(f"Failed to delete data from {file_path}: {e}")
             return False
 
+    def return_files_and_folders_in_path(self, folder_name: str = ''):
+
+        full_folder_path = os.path.join(self.drive_path, folder_name)
+        list_of_items = [(entry.name, "file" if entry.is_file() else "folder")
+         for entry in os.scandir(full_folder_path)]
+        return list_of_items
+
     def _replace_or_upload_file(self, file_path: str, data: bytes):
         if not file_path:
             log_error("No file path provided")
@@ -100,4 +107,3 @@ class StorageService:
         except OSError as e:
             log_error(f"Failed to write data to {file_path}: {e}")
             return False
-
